@@ -3,21 +3,28 @@ import { Helmet } from "react-helmet";
 import { withStoryAndConfig } from "../../context";
 
 export const FontsBase = ({ config }) => {
-  const { primary, secondary } = config.ampConfig.fonts;
+  const fontCss = config?.opts?.featureConfig?.fontCss;
+  const hasFontCss = typeof fontCss === "string" && fontCss.trim().length > 0;
+  const { primary, secondary } = config?.ampConfig?.fonts || {};
 
   return (
     <Helmet>
       <link rel="preconnect dns-prefetch" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-      <link
-        rel="stylesheet"
-        crossorigin="anonymous"
-        href={`https://fonts.googleapis.com/css?family=${primary.url}&display=swap`}
-      />
-      <link
-        rel="stylesheet"
-        crossorigin="anonymous"
-        href={`https://fonts.googleapis.com/css?family=${secondary.url}&display=swap`}
-      />
+      {hasFontCss && <style>{fontCss}</style>}
+      {!hasFontCss && primary?.url && (
+        <link
+          rel="stylesheet"
+          crossorigin="anonymous"
+          href={`https://fonts.googleapis.com/css?family=${primary.url}&display=swap`}
+        />
+      )}
+      {!hasFontCss && secondary?.url && (
+        <link
+          rel="stylesheet"
+          crossorigin="anonymous"
+          href={`https://fonts.googleapis.com/css?family=${secondary.url}&display=swap`}
+        />
+      )}
     </Helmet>
   );
 };
