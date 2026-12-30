@@ -13,6 +13,11 @@ const baseConfig = {
     ]
   },
   resolve: { extensions: [".ts", ".tsx", ".js"] },
+  externals: {
+    react: "commonjs2 react",
+    "react-dom": "commonjs2 react-dom",
+    "react-dom/server": "commonjs2 react-dom/server"
+  },
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "index.js",
