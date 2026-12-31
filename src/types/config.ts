@@ -226,7 +226,6 @@ export interface DateSettings {
 export type DateStoryTypes = "live-blog" | "text";
 
 interface FeatureConfigTypes {
-  fontCss?: string;
   ga4Config?: object;
   showPoweredByQt?: boolean | (() => boolean);
   storyCardTime?: (config: Config, story: Story) => number;

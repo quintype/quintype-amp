@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet";
 import { withStoryAndConfig } from "../../context";
 
 export const FontsBase = ({ config }) => {
-  const fontCss = config?.opts?.featureConfig?.fontCss;
+  const fontCss = config?.additionalConfig?.fontCss;
   const hasFontCss = typeof fontCss === "string" && fontCss.trim().length > 0;
   const { primary, secondary } = config?.ampConfig?.fonts || {};
 
