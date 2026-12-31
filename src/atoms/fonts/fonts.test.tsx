@@ -73,4 +73,10 @@ describe("Fonts component", () => {
         .prop("href")
     ).toBe("https://fonts.googleapis.com/css?family=Mukta+Malar:400,400italic,700,700italic&display=swap");
   });
+  it("Should inline fontCss from additionalConfig and skip stylesheet links", () => {
+    const inlineCss = "@font-face{font-family:'Mukta Malar';src:url(https://fonts.gstatic.com/test.woff2)}";
+    const wrapper = shallow(<FontsBase config={{ ...dummyConfig, additionalConfig: { fontCss: inlineCss } }} />);
+    expect(wrapper.find("style").text()).toBe(inlineCss);
+    expect(wrapper.find(`link[rel="stylesheet"]`).exists()).toBe(false);
+  });
 });
